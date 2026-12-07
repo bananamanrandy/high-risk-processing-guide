@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { siteConfig } from "../../site.config.mjs";
+import { formatDate } from "../lib/format";
+
+const verified = new Date("2026-12-07T00:00:00Z");
+const email = siteConfig.contact.email;
+const description = "Email a correction with the page URL and the source that disagrees. The contact page is a mailto link.";
+---
+
+<Base title="Contact" description={description}>
+  <article class="prose">
+    <p class="kicker">Contact</p>
+    <h1>Contact</h1>
+    <p class="verified">Last verified <time datetime="2026-12-07">{formatDate(verified)}</time></p>
+    <p>
+      Corrections to a cited fact are welcome. Send the page URL and the source that disagrees.
+    </p>
+    <p>
+      <a href={`mailto:${email}?subject=High-Risk%20Processing%20Guide`}>{email}</a>
+    </p>
+    <p>
+      This page does not store messages. A mailto link opens your own email program.
+    </p>
+    <Sources />
+  </article>
+</Base>

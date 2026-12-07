@@ -1,0 +1,17 @@
+{
+  "easy-pay-direct": {
+    "name": "Easy Pay Direct",
+    "url": "https://www.easypaydirect.com/merchant-accounts/high-risk-credit-card-processing/",
+    "affiliate": false
+  },
+  "host-merchant-services": {
+    "name": "Host Merchant Services",
+    "url": "https://hostmerchantservices.com/high-risk-merchants/",
+    "affiliate": false
+  },
+  "paymentcloud": {
+    "name": "PaymentCloud",
+    "url": "https://paymentcloudinc.com/high-risk/",
+    "affiliate": false
+  }
+}

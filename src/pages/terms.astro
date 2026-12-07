@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Sources from "../components/Sources.astro";
+import { formatDate } from "../lib/format";
+
+const verified = new Date("2026-12-07T00:00:00Z");
+const description =
+  "Terms for this site. The notes are not legal or financial advice, and company terms change.";
+---
+
+<Base title="Terms" description={description}>
+  <article class="prose">
+    <p class="kicker">Terms</p>
+    <h1>Terms and disclaimer</h1>
+    <p class="verified">Last verified <time datetime="2026-12-07">{formatDate(verified)}</time></p>
+    <p>
+      <strong>This site is not legal or financial advice.</strong> It is not a law firm, a payment processor, a card network, or a bank. Nothing here creates a client relationship.
+    </p>
+    <p>
+      The notes describe public pages as of the "last verified" date on each guide. Card-network rules and company terms change. A contract you sign controls your account, not this site. Confirm a fee, a reserve, and an industry restriction with the company before you rely on a sentence.
+    </p>
+    <p>
+      "Not published" means a figure was not on the cited page on the verified date. It does not mean the charge is zero, and it does not mean a salesperson will quote that.
+    </p>
+    <p>
+      The notes are limited to lawful businesses. They are not a guide to selling illegal goods, and they do not say a product is safe, effective, or legal in your state.
+    </p>
+    <p>
+      There is no warranty that a page is complete or current. To the extent the law allows, the operator of this site is not liable for decisions you make from it, including an application, a reserve, or a contract.
+    </p>
+    <p>
+      You may link to these pages. You may not copy a page and present it as your own product review or as an official card-network document.
+    </p>
+    <Sources />
+  </article>
+</Base>
