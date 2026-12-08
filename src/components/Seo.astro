@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from "../../site.config.mjs";
+import { siteBase, siteConfig, siteOrigin } from "../../site.config.mjs";
 
 interface Props {
   title: string;
@@ -19,24 +19,33 @@ const {
   jsonLd = [],
 } = Astro.props;
 
-const fullTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+// Search results truncate near 60 characters. Keep the site-name suffix
+// unless the branded title would run past 65, which the longer guides do.
+const TITLE_LIMIT = 65;
+const brandedTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+const documentTitle = brandedTitle.length <= TITLE_LIMIT ? brandedTitle : title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(`${siteBase()}/og-default.png`, siteOrigin()).href;
 const json = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 ---
 
-<title>{fullTitle}</title>
+<title>{documentTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <meta name="robots" content="index, follow" />
 <meta property="og:site_name" content={siteConfig.name} />
-<meta property="og:title" content={fullTitle} />
+<meta property="og:title" content={brandedTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:type" content={type} />
 <meta property="og:locale" content="en_US" />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 {published && <meta property="article:published_time" content={published.toISOString()} />}
 {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={brandedTitle} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 {jsonLd.length > 0 && <script type="application/ld+json" set:html={json} />}
